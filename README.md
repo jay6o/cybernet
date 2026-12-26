@@ -1,6 +1,6 @@
 # CyberNET
 
-SDN infrastructure using Docker containers for devices via [containerlab](https://containerlab.dev/) and [Ansible](https://docs.ansible.com/projects/ansible/latest/getting_started/index.html) for configuration automation.
+Network infrastructures using Docker containers for devices via [containerlab](https://containerlab.dev/) and [Ansible](https://docs.ansible.com/projects/ansible/latest/getting_started/index.html) for configuration automation.
 
 ## Topologies
 
