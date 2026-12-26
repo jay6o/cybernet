@@ -1,0 +1,46 @@
+# ########################################
+#
+# Small-Office/Home-Office Network Topology
+#
+# Author: Jonathan Urias
+#
+# ########################################
+
+name: soho
+
+topology:
+
+  defaults:
+    kind: linux
+
+  kinds:
+    linux:
+      image: nicolaka/netshoot
+
+  nodes:
+    isp-r1:
+      image: quay.io/frrouting/frr:10.7.1
+    r1:
+      image: soho-router:1.0
+    sw1:
+    sw2:
+    pc1:
+    pc2:
+    guest1:
+    guest2:
+    web-server: # Internal Web Server
+    nas:  # Internal Network-Attached Storage
+    external-server:  # Not part of the SOHO, ISP-R1 <-> External
+
+
+  links:
+    - endpoints: ["isp-r1:eth1", "r1:eth1"]
+    - endpoints: ["isp-r1:eth2", "external-server:eth1"]
+    - endpoints: ["r1:eth2", "sw1:eth1"]
+    - endpoints: ["sw1:eth3", "pc1:eth1"]
+    - endpoints: ["sw1:eth4", "guest1:eth1"]
+    - endpoints: ["sw1:eth2", "sw2:eth1"]
+    - endpoints: ["sw1:eth5", "nas:eth1"]
+    - endpoints: ["sw2:eth2", "pc2:eth1"]
+    - endpoints: ["sw2:eth3", "guest2:eth1"]
+    - endpoints: ["sw2:eth4", "web-server:eth1"]

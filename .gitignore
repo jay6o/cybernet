@@ -1,5 +1,17 @@
+# Clab generated
 clab-*/
-*.bak
-.env
-*.key
 
+# Ansible
+*.retry
+
+# Secrets
+.env
+vault_pass
+*.key
+*.pem
+
+# Captures and editor files
+*.pcap
+*.swp
+*~
+*.bak
