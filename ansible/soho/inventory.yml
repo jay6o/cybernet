@@ -1,0 +1,52 @@
+all:
+  vars:
+    ansible_connection: community.docker.docker
+
+  children:
+
+    isp:
+      hosts:
+        clab-soho-isp-r1:
+          ip: 10.0.0.0/31
+
+    router:
+      hosts:
+        clab-soho-r1:
+          ip: 10.0.0.1/31
+
+    switches:
+      hosts:
+        clab-soho-sw1:
+          trunks: [eth1, eth2]
+          access: {eth3: 10, eth4: 20, eth5: 30}
+        clab-soho-sw2:
+          trunks: [eth1]
+          access: {eth2: 10, eth3: 20, eth4: 30}
+
+    hosts_vlan:
+      children:
+        vlan_10:
+          vars: { gw: 192.168.10.1 }
+          hosts:
+            clab-soho-pc1:
+              ip: 192.168.10.11/24
+            clab-soho-pc2:
+              ip: 192.168.10.12/24
+
+        vlan_20:
+          vars: { gw: 192.168.20.1 }
+          hosts:
+            clab-soho-guest1:
+              ip: 192.168.20.11/24
+            clab-soho-guest2:
+              ip: 192.168.20.12/24
+
+        vlan_30:
+          vars: { gw: 192.168.30.1 }
+          hosts:
+            clab-soho-web-server:
+              ip: 192.168.30.12/24
+            clab-soho-nas:
+              ip: 192.168.30.11/24
+
+

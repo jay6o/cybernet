@@ -30,7 +30,10 @@ topology:
     guest2:
     web-server: # Internal Web Server
     nas:  # Internal Network-Attached Storage
-    external-server:  # Not part of the SOHO, ISP-R1 <-> External
+    external-server:  # Not part of the SOHO, Internal <-> [ISP-R1] <-> External
+      exec:
+        - ip addr add 172.16.100.10/24 dev eth1     # Give  IP address
+        - ip route replace default via 172.16.100.1 # Default route
 
 
   links:

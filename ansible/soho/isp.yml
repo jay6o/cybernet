@@ -1,0 +1,8 @@
+- hosts: isp
+  gather_facts: false
+  tasks:
+    - ansible.builtin.raw: |
+        set -e
+        ip addr replace {{ ip }} dev eth1
+        ip addr replace 172.16.100.1/24 dev eth2
+        sysctl -w net.ipv4.ip_forward=1

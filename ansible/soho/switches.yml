@@ -1,0 +1,23 @@
+- hosts: switches
+  gather_facts: false
+  tasks:
+
+    - name: Create the bridge if it doesn't already exist, enable vlan support and stop ports from joining VLAN 1 automatically
+      ansible.builtin.shell: >
+        ip link show br0 ||
+        ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+
+    - name: Add all ports to the bridge
+      ansible.builtin.command: ip link set {{ item }} master br0
+      loop: "{{ trunks + (access.keys() | list) }}"
+
+    - name: Configure trunks, create {ethX, vlan} zips to loop through
+      ansible.builtin.command: bridge vlan add dev {{ item.0 }} vid {{ item.1 }}
+      loop: "{{ trunks | product([10, 20, 30]) | list }}"
+
+    - name: Configure access ports
+      ansible.builtin.command: bridge vlan add dev {{ item.key }} vid {{ item.value }} pvid untagged
+      loop: "{{ access | dict2items }}"
+
+    - name: Turn bridge on
+      ansible.builtin.command: ip link set br0 up

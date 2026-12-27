@@ -1,0 +1,37 @@
+- hosts: router
+  gather_facts: false
+  tasks:
+    - name: WAN, default route and forwarding
+      ansible.builtin.raw: |
+        set -e
+        ip addr replace {{ ip }} dev eth1
+        ip route replace default via 10.0.0.0
+        sysctl -w net.ipv4.ip_forward=1
+        ip link set eth2 up
+
+    - name: VLAN gateways
+      ansible.builtin.raw: |
+        set -e
+        ip link show eth2.{{ item }} || ip link add link eth2 name eth2.{{ item }} type vlan id {{ item }}
+        ip addr replace 192.168.{{ item }}.1/24 dev eth2.{{ item }}
+        ip link set eth2.{{ item }} up
+      loop: [10, 20, 30]
+
+    - name: Firewall and NAT
+      ansible.builtin.raw: |
+        nft -f - <<'EOF'
+        add table ip soho
+        delete table ip soho
+        table ip soho {
+          chain forward {
+            type filter hook forward priority 0; policy drop;
+            ct state established,related accept
+            iifname { "eth2.10", "eth2.20", "eth2.30" } oifname "eth1" accept
+            iifname "eth2.10" oifname "eth2.30" accept
+          }
+          chain nat_out {
+            type nat hook postrouting priority 100;
+            oifname "eth1" masquerade
+          }
+        }
+        EOF

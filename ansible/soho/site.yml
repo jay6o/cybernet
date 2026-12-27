@@ -1,0 +1,12 @@
+- import_playbook: switches.yml
+- import_playbook: router.yml
+- import_playbook: isp.yml
+- import_playbook: hosts.yml
+
+- hosts: hosts_vlan
+  gather_facts: false
+  tasks:
+    - ansible.builtin.raw: |
+        set -e
+        ip addr replace {{ ip }} dev eth1
+        ip route replace default via {{ gw }}

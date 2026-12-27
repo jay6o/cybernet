@@ -5,10 +5,30 @@ Network infrastructures using Docker containers for devices via [containerlab](h
 ## Topologies
 
 ### SOHO Network
+Run from the project root. Build the images once:
+
+```bash
+sudo docker build -t soho-router:1.0 images/router
+sudo docker build -t lab-switch:1.0 images/switch
+```
+
+Then deploy and configure the lab:
+
+```bash
+sudo containerlab deploy -t topology/soho/soho.clab.yml
+sudo ansible-playbook -i ansible/soho/inventory.yml ansible/soho/site.yml
+```
+
+To destroy the lab when done:
+```bash
+sudo containerlab destroy -t topology/soho/soho.clab.yml
+```
+
+
 ```mermaid
 flowchart TD
     ISP["ISP-R1 - FRR"]
-    R1["R1 - FRR<br/>NAT/PAT, DHCP, Firewall"]
+    R1["R1 - FRR<br/>NAT/PAT, Firewall"]
     SW1["SW1 - Linux Switch"]
     SW2["SW2 - Linux Switch"]
 
