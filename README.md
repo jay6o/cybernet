@@ -66,6 +66,89 @@ flowchart TD
 
 ```
 
+### Spine-Leaf Network
+```mermaid
+flowchart TD
+    S1["SPINE1 - FRR<br/>AS 65000<br/>Lo: 10.255.0.1/32"]
+    S2["SPINE2 - FRR<br/>AS 65000<br/>Lo: 10.255.0.2/32"]
+
+    L1["LEAF1 - FRR<br/>AS 65001<br/>Lo: 10.255.0.3/32"]
+    L2["LEAF2 - FRR<br/>AS 65002<br/>Lo: 10.255.0.4/32"]
+    L3["LEAF3 - FRR<br/>AS 65003<br/>Lo: 10.255.0.5/32"]
+    L4["LEAF4 - FRR<br/>AS 65004<br/>Lo: 10.255.0.6/32"]
+
+    S1 ---|"eth1 ↔ eth1<br/>10.0.0.0/31"| L1
+    S1 ---|"eth2 ↔ eth1<br/>10.0.0.2/31"| L2
+    S1 ---|"eth3 ↔ eth1<br/>10.0.0.4/31"| L3
+    S1 ---|"eth4 ↔ eth1<br/>10.0.0.6/31"| L4
+
+    S2 ---|"eth1 ↔ eth2<br/>10.0.0.8/31"| L1
+    S2 ---|"eth2 ↔ eth2<br/>10.0.0.10/31"| L2
+    S2 ---|"eth3 ↔ eth2<br/>10.0.0.12/31"| L3
+    S2 ---|"eth4 ↔ eth2<br/>10.0.0.14/31"| L4
+
+    subgraph RACK1["Rack 1 - VLAN 10<br/>192.168.10.0/24<br/>GW: 192.168.10.1"]
+        SW1["SW1 - Linux"]
+
+        H1["HOST1<br/>192.168.10.11"]
+        H2["HOST2<br/>192.168.10.12"]
+        H3["HOST3<br/>192.168.10.13"]
+        H4["HOST4<br/>192.168.10.14"]
+
+        SW1 ---|"eth2 ↔ eth1"| H1
+        SW1 ---|"eth3 ↔ eth1"| H2
+        SW1 ---|"eth4 ↔ eth1"| H3
+        SW1 ---|"eth5 ↔ eth1"| H4
+    end
+
+    subgraph RACK2["Rack 2 - VLAN 20<br/>192.168.20.0/24<br/>GW: 192.168.20.1"]
+        SW2["SW2 - Linux"]
+
+        H5["HOST5<br/>192.168.20.11"]
+        H6["HOST6<br/>192.168.20.12"]
+        H7["HOST7<br/>192.168.20.13"]
+        H8["HOST8<br/>192.168.20.14"]
+
+        SW2 ---|"eth2 ↔ eth1"| H5
+        SW2 ---|"eth3 ↔ eth1"| H6
+        SW2 ---|"eth4 ↔ eth1"| H7
+        SW2 ---|"eth5 ↔ eth1"| H8
+    end
+
+    subgraph RACK3["Rack 3 - VLAN 30<br/>192.168.30.0/24<br/>GW: 192.168.30.1"]
+        SW3["SW3 - Linux"]
+
+        H9["HOST9<br/>192.168.30.11"]
+        H10["HOST10<br/>192.168.30.12"]
+        H11["HOST11<br/>192.168.30.13"]
+        H12["HOST12<br/>192.168.30.14"]
+
+        SW3 ---|"eth2 ↔ eth1"| H9
+        SW3 ---|"eth3 ↔ eth1"| H10
+        SW3 ---|"eth4 ↔ eth1"| H11
+        SW3 ---|"eth5 ↔ eth1"| H12
+    end
+
+    subgraph RACK4["Rack 4 - VLAN 40<br/>192.168.40.0/24<br/>GW: 192.168.40.1"]
+        SW4["SW4 - Linux"]
+
+        H13["HOST13<br/>192.168.40.11"]
+        H14["HOST14<br/>192.168.40.12"]
+        H15["HOST15<br/>192.168.40.13"]
+        H16["HOST16<br/>192.168.40.14"]
+
+        SW4 ---|"eth2 ↔ eth1"| H13
+        SW4 ---|"eth3 ↔ eth1"| H14
+        SW4 ---|"eth4 ↔ eth1"| H15
+        SW4 ---|"eth5 ↔ eth1"| H16
+    end
+
+    L1 ---|"eth3 ↔ eth1<br/>Access VLAN 10"| SW1
+    L2 ---|"eth3 ↔ eth1<br/>Access VLAN 20"| SW2
+    L3 ---|"eth3 ↔ eth1<br/>Access VLAN 30"| SW3
+    L4 ---|"eth3 ↔ eth1<br/>Access VLAN 40"| SW4
+```
+
 ### Campus Network with DMZ
 ```mermaid
 flowchart TD
@@ -139,57 +222,6 @@ flowchart TD
 
 ```
 
-### Spine-Leaf Network
-```mermaid
-flowchart TD
-    S1["SPINE1 - FRR<br/>AS 65000<br/>Lo: 10.255.0.1/32"]
-    S2["SPINE2 - FRR<br/>AS 65000<br/>Lo: 10.255.0.2/32"]
-
-    L1["LEAF1 - FRR<br/>AS 65001<br/>Lo: 10.255.0.3/32"]
-    L2["LEAF2 - FRR<br/>AS 65002<br/>Lo: 10.255.0.4/32"]
-    L3["LEAF3 - FRR<br/>AS 65003<br/>Lo: 10.255.0.5/32"]
-    L4["LEAF4 - FRR<br/>AS 65004<br/>Lo: 10.255.0.6/32"]
-
-    S1 ---|"eth1 ↔ eth1<br/>10.0.0.0/31"| L1
-    S1 ---|"eth2 ↔ eth1<br/>10.0.0.2/31"| L2
-    S1 ---|"eth3 ↔ eth1<br/>10.0.0.4/31"| L3
-    S1 ---|"eth4 ↔ eth1<br/>10.0.0.6/31"| L4
-
-    S2 ---|"eth1 ↔ eth2<br/>10.0.0.8/31"| L1
-    S2 ---|"eth2 ↔ eth2<br/>10.0.0.10/31"| L2
-    S2 ---|"eth3 ↔ eth2<br/>10.0.0.12/31"| L3
-    S2 ---|"eth4 ↔ eth2<br/>10.0.0.14/31"| L4
-
-    subgraph RACK1["Rack 1 - VLAN 10<br/>192.168.10.0/24"]
-        SW1["SW1 - Linux"]
-        H1["HOST1<br/>192.168.10.11/24<br/>GW: 192.168.10.1"]
-        SW1 ---|"eth2 ↔ eth1<br/>Access VLAN 10"| H1
-    end
-
-    subgraph RACK2["Rack 2 - VLAN 20<br/>192.168.20.0/24"]
-        SW2["SW2 - Linux"]
-        H2["HOST2<br/>192.168.20.11/24<br/>GW: 192.168.20.1"]
-        SW2 ---|"eth2 ↔ eth1<br/>Access VLAN 20"| H2
-    end
-
-    subgraph RACK3["Rack 3 - VLAN 30<br/>192.168.30.0/24"]
-        SW3["SW3 - Linux"]
-        H3["HOST3<br/>192.168.30.11/24<br/>GW: 192.168.30.1"]
-        SW3 ---|"eth2 ↔ eth1<br/>Access VLAN 30"| H3
-    end
-
-    subgraph RACK4["Rack 4 - VLAN 40<br/>192.168.40.0/24"]
-        SW4["SW4 - Linux"]
-        H4["HOST4<br/>192.168.40.11/24<br/>GW: 192.168.40.1"]
-        SW4 ---|"eth2 ↔ eth1<br/>Access VLAN 40"| H4
-    end
-
-    L1 ---|"eth3 ↔ eth1<br/>Access VLAN 10"| SW1
-    L2 ---|"eth3 ↔ eth1<br/>Access VLAN 20"| SW2
-    L3 ---|"eth3 ↔ eth1<br/>Access VLAN 30"| SW3
-    L4 ---|"eth3 ↔ eth1<br/>Access VLAN 40"| SW4
-
-```
 
 ### 3-Site WAN w/ Dual ISPs
 ```mermaid
