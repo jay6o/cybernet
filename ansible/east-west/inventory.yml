@@ -1,0 +1,43 @@
+all:
+
+  vars:
+    ansible_connection: community.docker.docker
+
+  children:
+    spines:
+      hosts:
+        clab-east-west-spine1:
+          interfaces: {eth1: 10.0.0.0/31, eth2: 10.0.0.2/31, eth3: 10.0.0.4/31, eth4: 10.0.0.6/31}
+          loopback: 10.255.0.1/32
+        clab-east-west-spine2:
+          interfaces: {eth1: 10.0.0.8/31, eth2: 10.0.0.10/31, eth3: 10.0.0.12/31, eth4: 10.0.0.14/31}
+          loopback: 10.255.0.2/32
+
+    # TODO: add interfaces and loopbacks for rest of devices
+    # TODO: add gateways and ASNs
+
+    leaves:
+      hosts:
+        clab-east-west-leaf[1:4]:
+
+    switches:
+      hosts:
+        clab-east-west-sw[1:4]:
+
+    hosts_vlan:
+      children:
+        rack1:
+          hosts:
+            clab-east-west-host[1:4]:
+
+        rack2:
+          hosts:
+            clab-east-west-host[5:8]:
+
+        rack3:
+          hosts:
+            clab-east-west-host[9:12]:
+
+        rack4:
+          hosts:
+            clab-east-west-host[13:16]:
