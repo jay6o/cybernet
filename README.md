@@ -9,7 +9,6 @@ Run from the project root. Build the images once:
 
 ```bash
 sudo docker build -t soho-router:1.0 images/router
-sudo docker build -t lab-switch:1.0 images/switch
 ```
 
 Then deploy and configure the lab:
