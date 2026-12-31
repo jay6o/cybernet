@@ -13,31 +13,112 @@ all:
           interfaces: {eth1: 10.0.0.8/31, eth2: 10.0.0.10/31, eth3: 10.0.0.12/31, eth4: 10.0.0.14/31}
           loopback: 10.255.0.2/32
 
-    # TODO: add interfaces and loopbacks for rest of devices
-    # TODO: add gateways and ASNs
-
     leaves:
       hosts:
-        clab-east-west-leaf[1:4]:
+        # Must use .1 since .0 and .255 are reserved in /24
+        clab-east-west-leaf1:
+          interfaces: {eth1: 10.0.0.1/31, eth2: 10.0.0.9/31, eth3: 192.168.10.1/24}
+          loopback: 10.255.0.3/32
+        clab-east-west-leaf2:
+          interfaces: {eth1: 10.0.0.3/31, eth2: 10.0.0.11/31, eth3: 192.168.20.1/24}
+          loopback: 10.255.0.4/32
+        clab-east-west-leaf3:
+          interfaces: {eth1: 10.0.0.5/31, eth2: 10.0.0.13/31, eth3: 192.168.30.1/24}
+          loopback: 10.255.0.5/32
+        clab-east-west-leaf4:
+          interfaces: {eth1: 10.0.0.7/31, eth2: 10.0.0.15/31, eth3: 192.168.40.1/24}
+          loopback: 10.255.0.6/32
 
     switches:
       hosts:
-        clab-east-west-sw[1:4]:
+        clab-east-west-sw1:
+          interfaces: 
+            eth1: {mode: access, vlan: 10}
+            eth2: {mode: access, vlan: 10}
+            eth3: {mode: access, vlan: 10}
+            eth4: {mode: access, vlan: 10}
+            eth5: {mode: access, vlan: 10}
+        clab-east-west-sw2:
+          interfaces:
+            eth1: {mode: access, vlan: 20}
+            eth2: {mode: access, vlan: 20}
+            eth3: {mode: access, vlan: 20}
+            eth4: {mode: access, vlan: 20}
+            eth5: {mode: access, vlan: 20}
+        clab-east-west-sw3:
+          interfaces:
+            eth1: {mode: access, vlan: 30}
+            eth2: {mode: access, vlan: 30}
+            eth3: {mode: access, vlan: 30}
+            eth4: {mode: access, vlan: 30}
+            eth5: {mode: access, vlan: 30}
+        clab-east-west-sw4:
+          interfaces:
+            eth1: {mode: access, vlan: 40}
+            eth2: {mode: access, vlan: 40}
+            eth3: {mode: access, vlan: 40}
+            eth4: {mode: access, vlan: 40}
+            eth5: {mode: access, vlan: 40}
+
 
     hosts_vlan:
       children:
         rack1:
           hosts:
-            clab-east-west-host[1:4]:
+            clab-east-west-host1:
+              interfaces: {eth1: 192.168.10.11/24}
+              gateway: 192.168.10.1
+            clab-east-west-host2:
+              interfaces: {eth1: 192.168.10.12/24}
+              gateway: 192.168.10.1
+            clab-east-west-host3:
+              interfaces: {eth1: 192.168.10.13/24}
+              gateway: 192.168.10.1
+            clab-east-west-host4:
+              interfaces: {eth1: 192.168.10.14/24}
+              gateway: 192.168.10.1
 
         rack2:
           hosts:
-            clab-east-west-host[5:8]:
+            clab-east-west-host5:
+              interfaces: {eth1: 192.168.20.11/24}
+              gateway: 192.168.20.1
+            clab-east-west-host6:
+              interfaces: {eth1: 192.168.20.12/24}
+              gateway: 192.168.20.1
+            clab-east-west-host7:
+              interfaces: {eth1: 192.168.20.13/24}
+              gateway: 192.168.20.1
+            clab-east-west-host8:
+              interfaces: {eth1: 192.168.20.14/24}
+              gateway: 192.168.20.1
 
         rack3:
           hosts:
-            clab-east-west-host[9:12]:
+            clab-east-west-host9:
+              interfaces: {eth1: 192.168.30.11/24}
+              gateway: 192.168.30.1
+            clab-east-west-host10:
+              interfaces: {eth1: 192.168.30.12/24}
+              gateway: 192.168.30.1
+            clab-east-west-host11:
+              interfaces: {eth1: 192.168.30.13/24}
+              gateway: 192.168.30.1
+            clab-east-west-host12:
+              interfaces: {eth1: 192.168.30.14/24}
+              gateway: 192.168.30.1
 
         rack4:
           hosts:
-            clab-east-west-host[13:16]:
+            clab-east-west-host13:
+              interfaces: {eth1: 192.168.40.11/24}
+              gateway: 192.168.40.1
+            clab-east-west-host14:
+              interfaces: {eth1: 192.168.40.12/24}
+              gateway: 192.168.40.1
+            clab-east-west-host15:
+              interfaces: {eth1: 192.168.40.13/24}
+              gateway: 192.168.40.1
+            clab-east-west-host16:
+              interfaces: {eth1: 192.168.40.14/24}
+              gateway: 192.168.40.1

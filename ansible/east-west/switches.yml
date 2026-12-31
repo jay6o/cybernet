@@ -1,0 +1,12 @@
+---
+- name: Configure switch
+  hosts: switches
+  
+  tasks:
+    - name: Create bridge interface for layer 2 forwarding
+      ansible.builtin.shell: | # YAML literal block for multiline commands in sequence
+        ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+        ip link set br0 up
+
+    - name: Create switchport interfaces for the bridge
+      # TODO: finish interface configs
