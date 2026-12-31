@@ -8,8 +8,9 @@
       ansible.builtin.shell: | # YAML literal block for multiline commands in sequence
         set -e
         if ! ip link show br0; then
-          ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+          ip link add br0 type bridge
         fi
+        ip link set br0 type bridge vlan_filtering 1 vlan_default_pvid 0
         ip link set br0 up
 
     - name: Connect existing interfaces to the bridge w/ the right VLAN
