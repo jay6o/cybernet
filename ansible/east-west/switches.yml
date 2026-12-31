@@ -1,12 +1,22 @@
 ---
 - name: Configure switch
   hosts: switches
+  gather_facts: false
   
   tasks:
-    - name: Create bridge interface for layer 2 forwarding
+    - name: Create bridge interface for layer 2 forwarding with VLAN enabled
       ansible.builtin.shell: | # YAML literal block for multiline commands in sequence
-        ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+        set -e
+        if ! ip link show br0; then
+          ip link add br0 type bridge vlan_filtering 1 vlan_default_pvid 0
+        fi
         ip link set br0 up
 
-    - name: Create switchport interfaces for the bridge
-      # TODO: finish interface configs
+    - name: Connect existing interfaces to the bridge w/ the right VLAN
+      ansible.builtin.shell: |
+        set -e
+        ip link set {{item.key}} master br0
+        ip link set {{item.key}} up
+        bridge vlan add dev {{item.key}} vid {{item.value.vlan}} pvid untagged
+      loop: "{{ interfaces | dict2items }}"
+      when: item.value.mode == "access"
