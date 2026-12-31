@@ -66,6 +66,18 @@ flowchart TD
 ```
 
 ### Spine-Leaf Network
+
+```bash
+sudo docker build -t east-west-router:1.0 images/router
+sudo containerlab deploy -t topology/east-west/east-west.clab.yml
+sudo ansible-playbook -i ansible/east-west/inventory.yml ansible/east-west/site.yml
+```
+
+To destroy the lab when done:
+```bash
+sudo containerlab destroy -t topology/east-west/east-west.clab.yml
+```
+
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 30, "padding": 5}}}%%
 flowchart TD
