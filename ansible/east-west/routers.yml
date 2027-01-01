@@ -1,0 +1,23 @@
+---
+- name: Configure routers (spines + leaves)
+  hosts: spines:leaves
+  gather_facts: false
+
+  tasks:
+    - name: Configure interface addresses
+      ansible.builtin.shell: |
+        set -e
+        ip addr replace {{ item.value }} dev {{ item.key }}
+        ip link set {{ item.key }} up
+      loop: "{{ interfaces | dict2items }}"
+
+    - name: Configure loopback address
+      ansible.builtin.shell: |
+        set -e
+        ip addr replace {{ loopback }} dev lo
+        ip link set lo up
+
+    - name: Enable IPv4 forwarding
+      ansible.builtin.command:
+        cmd: sysctl -w net.ipv4.ip_forward=1
+

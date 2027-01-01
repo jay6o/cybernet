@@ -73,10 +73,25 @@ sudo containerlab deploy -t topology/east-west/east-west.clab.yml
 sudo ansible-playbook -i ansible/east-west/inventory.yml ansible/east-west/site.yml
 ```
 
+Testing connectivity:
+```bash
+user@host:~/cybernet$ sudo docker exec clab-east-west-host1 ping -c 3 192.168.10.12
+PING 192.168.10.12 (192.168.10.12) 56(84) bytes of data.
+64 bytes from 192.168.10.12: icmp_seq=1 ttl=64 time=0.041 ms
+64 bytes from 192.168.10.12: icmp_seq=2 ttl=64 time=0.071 ms
+64 bytes from 192.168.10.12: icmp_seq=3 ttl=64 time=0.070 ms
+
+--- 192.168.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2059ms
+rtt min/avg/max/mdev = 0.041/0.060/0.071/0.013 ms
+```
+
 To destroy the lab when done:
 ```bash
 sudo containerlab destroy -t topology/east-west/east-west.clab.yml
 ```
+
+
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 30, "padding": 5}}}%%
