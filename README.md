@@ -4,67 +4,6 @@ Network infrastructures using Docker containers for devices via [containerlab](h
 
 ## Topologies
 
-### SOHO Network
-Run from the project root. Build the images once:
-
-```bash
-sudo docker build -t soho-router:1.0 images/router
-```
-
-Then deploy and configure the lab:
-
-```bash
-sudo containerlab deploy -t topology/soho/soho.clab.yml
-sudo ansible-playbook -i ansible/soho/inventory.yml ansible/soho/site.yml
-```
-
-To destroy the lab when done:
-```bash
-sudo containerlab destroy -t topology/soho/soho.clab.yml
-```
-
-
-```mermaid
-flowchart TD
-    ISP["ISP-R1 - FRR"]
-    R1["R1 - FRR<br/>NAT/PAT, Firewall"]
-    SW1["SW1 - Linux Switch"]
-    SW2["SW2 - Linux Switch"]
-
-    ISP ---|"eth1 ↔ eth1<br/>10.0.0.0/31<br/>.0 ↔ .1"| R1
-
-    ISP ---|"eth2 ↔ eth1"| EXT["External Server<br/>172.16.100.10/24<br/>GW: 172.16.100.1"]
-
-    R1 ---|"eth2 ↔ eth1<br/>802.1Q Trunk<br/>VLANs 10, 20, 30"| SW1
-
-    SW1 ---|"eth2 ↔ eth1<br/>802.1Q Trunk<br/>VLANs 10, 20, 30"| SW2
-
-    subgraph V10["VLAN 10 - Trusted<br/>192.168.10.0/24<br/>GW: 192.168.10.1"]
-        H1["PC1<br/>192.168.10.11"]
-        H2["PC2<br/>192.168.10.12"]
-    end
-
-    subgraph V20["VLAN 20 - Guest<br/>192.168.20.0/24<br/>GW: 192.168.20.1"]
-        H3["Guest1<br/>192.168.20.11"]
-        H4["Guest2<br/>192.168.20.12"]
-    end
-
-    subgraph V30["VLAN 30 - Servers<br/>192.168.30.0/24<br/>GW: 192.168.30.1"]
-        H5["NAS<br/>192.168.30.11"]
-        H6["Web Server<br/>192.168.30.12"]
-    end
-
-    SW1 ---|"eth3 ↔ eth1<br/>Access VLAN 10"| H1
-    SW2 ---|"eth2 ↔ eth1<br/>Access VLAN 10"| H2
-
-    SW1 ---|"eth4 ↔ eth1<br/>Access VLAN 20"| H3
-    SW2 ---|"eth3 ↔ eth1<br/>Access VLAN 20"| H4
-
-    SW1 ---|"eth5 ↔ eth1<br/>Access VLAN 30"| H5
-    SW2 ---|"eth4 ↔ eth1<br/>Access VLAN 30"| H6
-
-```
-
 ### Spine-Leaf Network
 
 ```bash
@@ -73,10 +12,25 @@ sudo containerlab deploy -t topology/east-west/east-west.clab.yml
 sudo ansible-playbook -i ansible/east-west/inventory.yml ansible/east-west/site.yml
 ```
 
+Testing connectivity:
+```bash
+user@host:~/cybernet$ sudo docker exec clab-east-west-host1 ping -c 3 192.168.10.12
+PING 192.168.10.12 (192.168.10.12) 56(84) bytes of data.
+64 bytes from 192.168.10.12: icmp_seq=1 ttl=64 time=0.041 ms
+64 bytes from 192.168.10.12: icmp_seq=2 ttl=64 time=0.071 ms
+64 bytes from 192.168.10.12: icmp_seq=3 ttl=64 time=0.070 ms
+
+--- 192.168.10.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2059ms
+rtt min/avg/max/mdev = 0.041/0.060/0.071/0.013 ms
+```
+
 To destroy the lab when done:
 ```bash
 sudo containerlab destroy -t topology/east-west/east-west.clab.yml
 ```
+
+
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 30, "padding": 5}}}%%
@@ -147,6 +101,68 @@ flowchart TD
     style RACK2 fill:none,stroke:#f59e0b,stroke-width:2px
     style RACK3 fill:none,stroke:#f59e0b,stroke-width:2px
     style RACK4 fill:none,stroke:#f59e0b,stroke-width:2px
+```
+
+
+### SOHO Network
+Run from the project root. Build the images once:
+
+```bash
+sudo docker build -t soho-router:1.0 images/router
+```
+
+Then deploy and configure the lab:
+
+```bash
+sudo containerlab deploy -t topology/soho/soho.clab.yml
+sudo ansible-playbook -i ansible/soho/inventory.yml ansible/soho/site.yml
+```
+
+To destroy the lab when done:
+```bash
+sudo containerlab destroy -t topology/soho/soho.clab.yml
+```
+
+
+```mermaid
+flowchart TD
+    ISP["ISP-R1 - FRR"]
+    R1["R1 - FRR<br/>NAT/PAT, Firewall"]
+    SW1["SW1 - Linux Switch"]
+    SW2["SW2 - Linux Switch"]
+
+    ISP ---|"eth1 ↔ eth1<br/>10.0.0.0/31<br/>.0 ↔ .1"| R1
+
+    ISP ---|"eth2 ↔ eth1"| EXT["External Server<br/>172.16.100.10/24<br/>GW: 172.16.100.1"]
+
+    R1 ---|"eth2 ↔ eth1<br/>802.1Q Trunk<br/>VLANs 10, 20, 30"| SW1
+
+    SW1 ---|"eth2 ↔ eth1<br/>802.1Q Trunk<br/>VLANs 10, 20, 30"| SW2
+
+    subgraph V10["VLAN 10 - Trusted<br/>192.168.10.0/24<br/>GW: 192.168.10.1"]
+        H1["PC1<br/>192.168.10.11"]
+        H2["PC2<br/>192.168.10.12"]
+    end
+
+    subgraph V20["VLAN 20 - Guest<br/>192.168.20.0/24<br/>GW: 192.168.20.1"]
+        H3["Guest1<br/>192.168.20.11"]
+        H4["Guest2<br/>192.168.20.12"]
+    end
+
+    subgraph V30["VLAN 30 - Servers<br/>192.168.30.0/24<br/>GW: 192.168.30.1"]
+        H5["NAS<br/>192.168.30.11"]
+        H6["Web Server<br/>192.168.30.12"]
+    end
+
+    SW1 ---|"eth3 ↔ eth1<br/>Access VLAN 10"| H1
+    SW2 ---|"eth2 ↔ eth1<br/>Access VLAN 10"| H2
+
+    SW1 ---|"eth4 ↔ eth1<br/>Access VLAN 20"| H3
+    SW2 ---|"eth3 ↔ eth1<br/>Access VLAN 20"| H4
+
+    SW1 ---|"eth5 ↔ eth1<br/>Access VLAN 30"| H5
+    SW2 ---|"eth4 ↔ eth1<br/>Access VLAN 30"| H6
+
 ```
 
 ### Campus Network with DMZ

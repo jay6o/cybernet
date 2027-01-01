@@ -1,0 +1,17 @@
+---
+- name: Configure end hosts
+  hosts: hosts_vlan
+  gather_facts: false
+
+  tasks:
+    - name: Add IP address to interface
+      ansible.builtin.shell: |
+        set -e
+        ip addr replace {{ item.value }} dev {{ item.key }}
+        ip link set {{ item.key }} up
+      loop: "{{ interfaces | dict2items }}"
+
+    - name: Configure default gateways
+      ansible.builtin.command:
+        cmd: ip route replace default via {{ gateway }} dev eth1
+

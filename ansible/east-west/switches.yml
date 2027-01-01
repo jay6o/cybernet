@@ -1,5 +1,5 @@
 ---
-- name: Configure switch
+- name: Configure switches
   hosts: switches
   gather_facts: false
   
