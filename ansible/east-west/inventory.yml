@@ -9,25 +9,68 @@ all:
         clab-east-west-spine1:
           interfaces: {eth1: 10.0.0.0/31, eth2: 10.0.0.2/31, eth3: 10.0.0.4/31, eth4: 10.0.0.6/31}
           loopback: 10.255.0.1/32
+          asn: 65000
+          neighbors:
+            10.0.0.1: 65001
+            10.0.0.3: 65002
+            10.0.0.5: 65003
+            10.0.0.7: 65004
+          networks:
+            10.255.0.1/32
         clab-east-west-spine2:
           interfaces: {eth1: 10.0.0.8/31, eth2: 10.0.0.10/31, eth3: 10.0.0.12/31, eth4: 10.0.0.14/31}
           loopback: 10.255.0.2/32
-
+          asn: 65000
+          neighbors:
+            10.0.0.9: 65001
+            10.0.0.11: 65002
+            10.0.0.13: 65003
+            10.0.0.15: 65004
+          networks:
+            10.255.0.2/32
     leaves:
       hosts:
         # Must use .1 since .0 and .255 are reserved in /24
         clab-east-west-leaf1:
           interfaces: {eth1: 10.0.0.1/31, eth2: 10.0.0.9/31, eth3: 192.168.10.1/24}
           loopback: 10.255.0.3/32
+          asn: 65001
+          neighbors:
+            10.0.0.0: 65000
+            10.0.0.8: 65000
+          networks:
+            10.255.0.3/32
+            192.168.10.0/24
         clab-east-west-leaf2:
           interfaces: {eth1: 10.0.0.3/31, eth2: 10.0.0.11/31, eth3: 192.168.20.1/24}
           loopback: 10.255.0.4/32
+          asn: 65002
+          neighbors:
+            10.0.0.0: 65000
+            10.0.0.8: 65000
+          networks:
+            10.255.0.4/32
+            192.168.20.0/24
         clab-east-west-leaf3:
           interfaces: {eth1: 10.0.0.5/31, eth2: 10.0.0.13/31, eth3: 192.168.30.1/24}
           loopback: 10.255.0.5/32
+          asn: 65003
+          neighbors:
+            10.0.0.0: 65000
+            10.0.0.8: 65000
+          networks:
+            10.255.0.5/32
+            192.168.30.0/24
         clab-east-west-leaf4:
           interfaces: {eth1: 10.0.0.7/31, eth2: 10.0.0.15/31, eth3: 192.168.40.1/24}
           loopback: 10.255.0.6/32
+          asn: 65004
+          neighbors:
+            10.0.0.0: 65000
+            10.0.0.8: 65000
+          networks:
+            10.255.0.6/32
+            192.168.40.0/24
 
     switches:
       hosts:
