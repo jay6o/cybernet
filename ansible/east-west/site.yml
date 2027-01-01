@@ -2,3 +2,4 @@
 - import_playbook: routers.yml
 - import_playbook: switches.yml
 - import_playbook: end_hosts.yml
+- import_playbook: bgp.yml

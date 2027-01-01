@@ -1,0 +1,18 @@
+---
+- name: BGP Configurations
+  hosts: spines:leaves
+  gather_facts: false
+
+  tasks:
+    - name: Generate BGP configuration
+      ansible.builtin.template:
+        src: templates/bgp.conf.j2
+        dst: /tmp/bgp.conf
+
+    - name: Apply BGP configuration
+      ansible.builtin.command:
+        cmd: vtysh -f /tmp/bgp.conf
+
+    - name: Save FRR configuration to startup-config
+      ansible.builtin.command:
+        cmd: vtysh -c "write memory"

@@ -1,0 +1,13 @@
+router bgp {{ asn }}
+  bgp router-id {{loopback.split('/')[0] }}
+  no bgp ebgp-requires-policy
+{% for ip, remote_as in neighbors.items() %}
+  neighbor {{ ip }} remote-as {{ remote_as }}
+{% endfor %}
+address-family ipv4 unicast
+{% for network in networks %}
+  network {{ network }}
+{% endfor %}
+  maximum-paths 2
+  exit-address-family
+exit
